@@ -1,0 +1,15 @@
+node_modules
+dist
+.env*
+*.key
+.DS_Store
+__pycache__
+*.log
+*.fbx
+*.blend*
+*.exr
+public/show/
+public/voice/
+*.zip
+*.bin.tmp
+.vite/
