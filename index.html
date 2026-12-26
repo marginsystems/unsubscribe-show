@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#230609" />
+    <title>Unsubscribe! · A game of customer retention</title>
+    <link rel="icon" type="image/svg+xml" href="./ticket.svg" />
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="on" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14" />
+      </symbol>
+      <symbol id="off" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path stroke-width="4" d="M8 5v14m8-14v14" />
+      </symbol>
+      <symbol id="ask" viewBox="0 0 24 24">
+        <path d="M7 8a5 5 0 1 1 8 4l-3 2v1m0 4v.3" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6 4v16l14-8z" />
+      </symbol>
+      <symbol id="back" viewBox="0 0 24 24">
+        <path d="M4 4v7h7M4 11a8 8 0 1 1 2 7" />
+      </symbol>
+    </svg>
+    <main id="screen" data-phase="boot">
+      <canvas
+        id="stage"
+        aria-label="Three dancers on a game show stage"
+      ></canvas>
+      <div class="shade"></div>
+      <div id="fader"></div>
+      <div id="live"><em>LIVE</em><span>CH 404</span></div>
+      <div id="brand">
+        <svg viewBox="0 0 1120 275" role="img" aria-label="Unsubscribe!">
+          <defs>
+            <linearGradient id="gilt" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="#ffffef" />
+              <stop offset=".26" stop-color="#fff7ac" />
+              <stop offset=".51" stop-color="#ffe175" />
+              <stop offset=".54" stop-color="#ffc641" />
+              <stop offset="1" stop-color="#ff9b12" />
+            </linearGradient>
+            <linearGradient id="edge" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="#fff7bb" />
+              <stop offset=".48" stop-color="#ffffdf" />
+              <stop offset=".78" stop-color="#ad4f0a" />
+              <stop offset="1" stop-color="#f9ac1f" />
+            </linearGradient>
+            <path id="bow" d="M71 211 Q556 122 1050 211" />
+            <text
+              id="mark"
+              text-anchor="middle"
+              font-size="158"
+              font-family="Anton,Impact,sans-serif"
+              letter-spacing="8"
+              font-weight="400"
+            >
+              <textPath
+                href="#bow"
+                startOffset="50%"
+                textLength="935"
+                lengthAdjust="spacingAndGlyphs"
+              >
+                UNSUBSCRIBE!
+              </textPath>
+            </text>
+            <path id="star" d="M0-38Q3-4 27 0Q3 4 0 38Q-3 4-27 0Q-3-4 0-38Z" />
+          </defs>
+          <g stroke-linejoin="round" transform="translate(8 15) skewX(-5)">
+            <use href="#mark" stroke="#2b0208" stroke-width="40" y="16" />
+            <use href="#mark" stroke="url(#edge)" stroke-width="32" y="14" />
+            <use href="#mark" stroke="#6e0f0e" stroke-width="26" y="14" />
+            <use href="#mark" stroke="#8e0d0b" stroke-width="26" y="6" />
+            <use href="#mark" stroke="#ee3616" stroke-width="25" />
+            <use href="#mark" stroke="#740d0a" stroke-width="15" />
+            <use href="#mark" stroke="#bc4600" stroke-width="6" y="6" />
+            <use href="#mark" stroke="#fffed8" stroke-width="4" y="-1" />
+            <use href="#mark" fill="url(#gilt)" />
+          </g>
+          <g fill="#fff7cb">
+            <use href="#star" transform="translate(85,74)" />
+            <use href="#star" transform="translate(50,109) scale(.42)" />
+            <use href="#star" transform="translate(1056,195) scale(1.06)" />
+            <use href="#star" transform="translate(1083,151) scale(.42)" />
+            <use href="#star" transform="translate(831,67) scale(.62)" />
+            <use href="#star" transform="translate(306,191) scale(.67)" />
+          </g>
+        </svg>
+      </div>
+      <div id="opening">
+        <button class="gold" id="start" disabled>
+          <svg><use href="#play" /></svg
+          ><span id="launch">Warming up the crowd</span>
+        </button>
+        <div id="startnote">Getting your account ready…</div>
+      </div>
+      <section id="hud">
+        <div id="round">
+          <span id="roundNo"></span><span id="progress"></span>
+        </div>
+        <div id="account">
+          <small>Strikes</small><b>×</b><b>×</b><b>×</b>
+          <div id="charges"></div>
+        </div>
+      </section>
+      <div id="prompt" aria-live="polite">
+        <small id="act"></small>
+        <div id="order"></div>
+      </div>
+      <div id="lanes"></div>
+      <div id="subtitle" aria-live="polite">
+        <span id="speaker"></span><span id="words"></span>
+      </div>
+      <button id="skip" class="textBtn">Skip intro <kbd>Enter</kbd></button>
+      <button id="slow">
+        <span><kbd>Space</kbd> Hold for slow motion</span><i><u></u></i>
+      </button>
+      <div id="break" hidden>
+        <section class="window">
+          <div class="windowbar"><i></i> PDF Rotator Pro <span>2007</span></div>
+          <div class="form">
+            <div id="survey">
+              <small>Required exit survey</small>
+              <h2>Why are you leaving?</h2>
+              <div id="options">
+                <button data-id="rotate">
+                  <kbd>1</kbd>I only needed one rotation.
+                </button>
+                <button data-id="free">
+                  <kbd>2</kbd>I found a free alternative.
+                </button>
+                <button data-id="script"><kbd>3</kbd>I wrote a script.</button>
+                <button data-id="death"><kbd>4</kbd>I died.</button>
+              </div>
+            </div>
+            <div id="human">
+              <small>Human verification</small>
+              <h2>Draw an X in the box.</h2>
+              <canvas
+                id="ink"
+                width="960"
+                height="360"
+                aria-label="Draw an X here or press X"
+              ></canvas>
+              <div class="actions">
+                <button id="resetInk">Clear</button>
+                <button class="default" id="acceptInk" disabled>Confirm</button>
+              </div>
+              <div id="inkHelp">You can also press <kbd>X</kbd></div>
+            </div>
+          </div>
+        </section>
+        <section id="review" hidden>
+          <div class="reviewStars">★★★★★</div>
+          <h2>“I wish it cost more.”</h2>
+          <canvas id="signed" width="960" height="360"></canvas>
+          <div>Verified customer</div>
+        </section>
+      </div>
+      <div id="invoice">
+        <div class="paper">
+          <div class="paperHead"><span class="pdf">PDF</span> Rotator Pro</div>
+          <div id="stamp"></div>
+          <div id="receipt"></div>
+          <div class="barcode"></div>
+        </div>
+        <div id="postgame">
+          <button id="rotateBack" class="gold" hidden>
+            <svg><use href="#back" /></svg>Rotate PDF
+          </button>
+          <button class="gold" id="again">Play again</button>
+          <div class="links">
+            <button id="hard" class="textBtn">
+              Overtime · faster shuffles
+            </button>
+            <button id="home" class="textBtn">Title screen</button>
+          </div>
+        </div>
+      </div>
+      <div id="utility">
+        <button id="audio" class="icon" aria-label="Sound" title="Sound (M)">
+          <svg><use href="#off" /></svg>
+        </button>
+        <button
+          id="full"
+          class="icon"
+          aria-label="Fullscreen"
+          title="Fullscreen (F)"
+        >
+          <svg><use href="#expand" /></svg>
+        </button>
+        <button id="help" class="icon" aria-label="Rules" title="Rules">
+          <svg><use href="#ask" /></svg>
+        </button>
+      </div>
+      <section id="overlay" hidden>
+        <div class="dialog">
+          <small>PDF Rotator Pro</small>
+          <h1 id="helpTitle">How to cancel</h1>
+          <p>
+            Watch the dancer marked <strong>Cancel</strong>. The signs disappear
+            and the platforms shuffle.
+          </p>
+          <p>
+            Pick that dancer when they stop. Tap or press <kbd>1</kbd>
+            <kbd>2</kbd> <kbd>3</kbd> from left to right.
+          </p>
+          <p>
+            Hold <kbd>Space</kbd> or the slow-motion bar to slow time. It
+            recharges each round.
+          </p>
+          <p>
+            Six correct picks cancel your plan. Three wrong picks renew it. All
+            charges are fictional.
+          </p>
+          <button id="resume" class="gold">Got it</button>
+          <button id="leave" class="textBtn">Back to title</button>
+        </div>
+      </section>
+      <section id="fault" hidden></section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

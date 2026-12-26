@@ -1,0 +1,11 @@
+{
+  "origin": [-3.875, 0.018, -2.0],
+  "spacing": [0.25, 0.222, 0.25],
+  "counts": [32, 13, 17],
+  "atlas": [0, 0, 16, 16],
+  "height": 0,
+  "halfFloat": true,
+  "resolution": 2048,
+  "velourResolution": [2048, 1024],
+  "samples": 64
+}

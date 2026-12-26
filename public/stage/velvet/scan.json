@@ -1,0 +1,53 @@
+{
+  "asset": "velour_velvet",
+  "name": "Velour Velvet",
+  "source": "https://polyhaven.com/a/velour_velvet",
+  "provider": "Poly Haven",
+  "authors": {
+    "colormass": "Photography",
+    "Rico Cilliers": "Processing"
+  },
+  "license": "CC0",
+  "kind": "surface",
+  "variant": "2k",
+  "provider_dimensions": [
+    284.22817052147235,
+    273.499995470047
+  ],
+  "files": [
+    {
+      "role": "Diffuse",
+      "path": "Diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_diff_2k.jpg",
+      "bytes": 3195339,
+      "sha256": "7c81a1577f50a023825d8d5e26ec7f8596e47534d8ff601aa0b074980833e875",
+      "pixels": [
+        2048,
+        1971
+      ]
+    },
+    {
+      "role": "nor_gl",
+      "path": "nor_gl.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_nor_gl_2k.jpg",
+      "bytes": 2656496,
+      "sha256": "20207c7b1e4328f8b8b635435d33d5adf23c44f045d1f711b4105999d1883745",
+      "pixels": [
+        2048,
+        1971
+      ]
+    },
+    {
+      "role": "arm",
+      "path": "arm.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_arm_2k.jpg",
+      "bytes": 4679421,
+      "sha256": "13a25a85c9d082fc55cfb0db1a9a4a860d5db0c9fbdbffb9309810210d281016",
+      "pixels": [
+        2048,
+        1971
+      ]
+    }
+  ],
+  "download_bytes": 10531256
+}

@@ -1,0 +1,51 @@
+{
+  "origin": [
+    -3.875,
+    0.018,
+    -2.0
+  ],
+  "spacing": [
+    0.25,
+    0.222,
+    0.25
+  ],
+  "counts": [
+    32,
+    13,
+    17
+  ],
+  "atlas": [
+    0,
+    0,
+    16,
+    16
+  ],
+  "height": 0,
+  "halfFloat": true,
+  "resolution": 2048,
+  "velourResolution": [
+    2048,
+    1024
+  ],
+  "samples": 64,
+  "probeStats": {
+    "ambient": [
+      0.0749807357788086,
+      0.2776702344417572,
+      1.2711457014083862
+    ],
+    "strength": [
+      0.5526593255573505,
+      1.4367188905847215,
+      9.336686871636799
+    ],
+    "droppedSamples": 0
+  },
+  "velourRange": 1.786899447441101,
+  "range": 7.089303016662598,
+  "sourceSHA256": {
+    "studio.py": "c0afd7027c8258866b3c73272dbe2befd29c52b15566ed4db974f28d4ac54db2",
+    "studio.json": "ed86fdabc439541bd71c4ff0950fd48b1e52d4ac166031570f0225a14f0a113f",
+    "probes.py": "ffb9a89f6d0d6f2a5ef42fa12e2bc373cc67f4d668681568d27edb296c97efaf"
+  }
+}

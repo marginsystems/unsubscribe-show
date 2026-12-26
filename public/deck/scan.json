@@ -1,0 +1,52 @@
+{
+  "asset": "marble_01",
+  "name": "Marble 01",
+  "source": "https://polyhaven.com/a/marble_01",
+  "provider": "Poly Haven",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "license": "CC0",
+  "kind": "surface",
+  "variant": "4k",
+  "provider_dimensions": [
+    1500,
+    1500
+  ],
+  "files": [
+    {
+      "role": "Diffuse",
+      "path": "Diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_diff_4k.jpg",
+      "bytes": 5013465,
+      "sha256": "3c7805a8988323b46d45d747530b659b4aa46e5bfa0b57c3d21083a403de229d",
+      "pixels": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "role": "nor_gl",
+      "path": "nor_gl.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_nor_gl_4k.jpg",
+      "bytes": 1274528,
+      "sha256": "ca7efbe72f13bf156545485762307e91d6077b06746dc7cc1742908cf9873cbd",
+      "pixels": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "role": "arm",
+      "path": "arm.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_arm_4k.jpg",
+      "bytes": 1013096,
+      "sha256": "d28423e9a9aca1c1dbc090d8ecf5b312114ffcf9dc7a35af291709ca46ddafd0",
+      "pixels": [
+        4096,
+        4096
+      ]
+    }
+  ],
+  "download_bytes": 7301089
+}

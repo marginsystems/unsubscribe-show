@@ -1,0 +1,238 @@
+[
+  {
+    "id": "boss",
+    "clip": "twerk",
+    "duration": 15.2,
+    "bones": 68,
+    "triangles": 10220,
+    "headPeak": 1.44906,
+    "height": 1.83093,
+    "hipRadius": 0.15109,
+    "minY": 0.0009,
+    "maxMinY": 0.00093,
+    "maps": [
+      [
+        "Cigar_Mat",
+        1024,
+        1024,
+        [
+          132,
+          198
+        ]
+      ]
+    ],
+    "bytes": 1676684,
+    "sha256": "42c5501075fe0cf0dbf11c90342c580451806b2d4277eeb9e0133cdeb2697d93"
+  },
+  {
+    "id": "granny",
+    "clip": "skate",
+    "duration": 2.16667,
+    "bones": 99,
+    "triangles": 10728,
+    "headPeak": 1.34498,
+    "height": 1.83095,
+    "hipRadius": 0.13403,
+    "minY": 0.00095,
+    "maxMinY": 0.00095,
+    "maps": [
+      [
+        "Grandma_MAT",
+        2048,
+        2048,
+        [
+          58,
+          198
+        ]
+      ],
+      [
+        "Lens_MAT",
+        1024,
+        1024,
+        [
+          42,
+          50
+        ]
+      ],
+      [
+        "FitGrandma_Brows_MAT1",
+        2048,
+        2048,
+        [
+          97,
+          167
+        ]
+      ]
+    ],
+    "bytes": 5060812,
+    "sha256": "26dfb55ce6c79481668a04219b715d20999318c3484e368770619c6d2d40bf68"
+  },
+  {
+    "id": "mutant",
+    "clip": "macarena",
+    "duration": 8.23333,
+    "bones": 37,
+    "triangles": 11271,
+    "headPeak": 1.6,
+    "height": 2.03451,
+    "hipRadius": 0.06073,
+    "minY": 0.001,
+    "maxMinY": 0.001,
+    "maps": [
+      [
+        "mutant_M",
+        2048,
+        2048,
+        [
+          96,
+          192
+        ]
+      ]
+    ],
+    "bytes": 8518204,
+    "sha256": "d40dc36cb0b84dda102cc8621f3a9b257349955afa79fd11bbe3f084a1299df1"
+  },
+  {
+    "id": "swat",
+    "clip": "belly",
+    "duration": 19.63333,
+    "bones": 65,
+    "triangles": 46301,
+    "headPeak": 1.52058,
+    "height": 2.06,
+    "hipRadius": 0.08154,
+    "minY": 0.00102,
+    "maxMinY": 0.00102,
+    "maps": [
+      [
+        "Ch15_body",
+        4096,
+        4096,
+        [
+          69,
+          215
+        ]
+      ],
+      [
+        "Ch15_body1",
+        4096,
+        4096,
+        [
+          58,
+          220
+        ]
+      ]
+    ],
+    "bytes": 53814020,
+    "sha256": "0a17ce97989dbc930378b0f143eff122e468f1f60157d18667fe4592be9f37b1"
+  },
+  {
+    "id": "guard",
+    "clip": "jacks",
+    "duration": 1.06667,
+    "bones": 43,
+    "triangles": 4531,
+    "headPeak": 1.57557,
+    "height": 2.06,
+    "hipRadius": 0.033,
+    "minY": 0.00086,
+    "maxMinY": 0.08431,
+    "maps": [
+      [
+        "Guard_02",
+        1024,
+        1024,
+        [
+          58,
+          198
+        ]
+      ]
+    ],
+    "bytes": 2308312,
+    "sha256": "166bd534cf1f8e9699b734fb5d2e63087041f80cc31d7941f35e036fbe28f61b"
+  },
+  {
+    "id": "alien",
+    "clip": "robot",
+    "duration": 15.43333,
+    "bones": 65,
+    "triangles": 46108,
+    "headPeak": 1.58487,
+    "height": 1.83096,
+    "hipRadius": 0.13233,
+    "minY": 0.00096,
+    "maxMinY": 0.00097,
+    "maps": [
+      [
+        "Ch44_Body",
+        4096,
+        4096,
+        [
+          70,
+          220
+        ]
+      ],
+      [
+        "Ch44_body1",
+        4096,
+        4096,
+        [
+          84,
+          220
+        ]
+      ]
+    ],
+    "bytes": 37210860,
+    "sha256": "bcbeab0ceb1a53acb0149bf35e81b250f8f12e03be03818ea68371302d1d11a9"
+  },
+  {
+    "id": "clown",
+    "clip": "chicken",
+    "duration": 4.76667,
+    "bones": 67,
+    "triangles": 9714,
+    "headPeak": 1.61901,
+    "height": 1.83089,
+    "hipRadius": 0.08275,
+    "minY": 0.00089,
+    "maxMinY": 0.0009,
+    "maps": [
+      [
+        "WhiteClown_material",
+        2048,
+        2048,
+        [
+          58,
+          198
+        ]
+      ]
+    ],
+    "bytes": 2800396,
+    "sha256": "bf7d5c1ad6b7bcfa8891c388957b9ead45ea44b10b1951b4d099ee0199acf9ef"
+  },
+  {
+    "id": "demon",
+    "clip": "samba",
+    "duration": 10.76667,
+    "bones": 79,
+    "triangles": 16318,
+    "headPeak": 1.58833,
+    "height": 1.83082,
+    "hipRadius": 0.10782,
+    "minY": 0.00082,
+    "maxMinY": 0.00082,
+    "maps": [
+      [
+        "Demon_MAT",
+        2048,
+        2048,
+        [
+          58,
+          198
+        ]
+      ]
+    ],
+    "bytes": 4828808,
+    "sha256": "a30cd3dbc3676191252fea9835044f80e068f86e8b6d85311080153ccd1580cd"
+  }
+]

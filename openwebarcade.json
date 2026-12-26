@@ -1,0 +1,17 @@
+{
+ "title": "Unsubscribe!",
+ "summary": "Nineteen years ago you rotated one PDF. Track the dancing CEO through six rounds of a rigged game show to finally cancel your subscription.",
+ "description": "Welcome to the only game show where the grand prize is being left alone. Follow the dancer marked Cancel as three identical contestants trade places on a mirrored stage. Pick the right one when the music stops. Pick the wrong one and you might tip a server, buy another seat for your monitor or end up on the lifetime plan.\n\nSurvive six rounds, an exit survey and a suspiciously personal CAPTCHA. Two fully voiced hosts, a live-show funk score and eight different dancers are standing between you and the end of your free trial. Overtime adds faster shuffles and guest performers. All charges are fictional.",
+ "engine": "three-js",
+ "genre": "arcade",
+ "license": "mit",
+ "developer": "Margin Systems",
+ "developer_url": "https://github.com/marginsystems",
+ "source_url": "https://github.com/marginsystems/unsubscribe-show",
+ "license_url": "https://github.com/marginsystems/unsubscribe-show/blob/main/LICENSE",
+ "contact_email": "contact@mergestorm.ai",
+ "cover": "cover.jpg",
+ "controls": "Click or tap a dancer, or press 1, 2 or 3. Hold Space or the slow-motion bar during a shuffle. Draw with a pointer or press X. Esc pauses. M toggles audio. F toggles fullscreen.",
+ "rights_confirmed": true,
+ "policy_confirmed": true
+}

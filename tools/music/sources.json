@@ -1,0 +1,238 @@
+{
+  "sources": {
+    "jazz": [
+      "sfzinstruments/virtuosity_drums",
+      "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc"
+    ],
+    "vcsl": [
+      "sgossner/VCSL",
+      "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+    ],
+    "vsco": [
+      "sgossner/VSCO-2-CE",
+      "440300901dfe9275fd84e0b7763af1f8443ae62e"
+    ]
+  },
+  "samples": {
+    "jazzLicense": [
+      "jazz",
+      "LICENSE",
+      "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    ],
+    "vcslLicense": [
+      "vcsl",
+      "LICENSE",
+      "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    ],
+    "vscoLicense": [
+      "vsco",
+      "LICENSE",
+      "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    ],
+    "tr_As3.wav": [
+      "vsco",
+      "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr1.wav",
+      "24860bfae8f7825130698c1ea73e129c63d8c817edf59c57c99a9116fe11f024"
+    ],
+    "tr_A4.wav": [
+      "vsco",
+      "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v3_rr1.wav",
+      "e73b02d4a76541915c2b4806659e6a5946bdba4a3ce2b43572cf4437aeb0d62e"
+    ],
+    "tr_D4.wav": [
+      "vsco",
+      "Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav",
+      "7dcf2aec74e544c9cd139e2713c8a8bf358c26633b2fb3be254e998a0b010df9"
+    ],
+    "tr_F4.wav": [
+      "vsco",
+      "Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr1.wav",
+      "437da7831e11cab33263eadefc015b8eea4cd3fad81ebcdea6597b50198d4520"
+    ],
+    "tr_G3.wav": [
+      "vsco",
+      "Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr1.wav",
+      "fc88e87885839b5fb45e2fb63cc70afef0b3c0f13c129c7d0ee4aee3458f293d"
+    ],
+    "trlong_As3.wav": [
+      "vsco",
+      "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav",
+      "c931621fae92e22cc73ee43924c0d30ee629764bb37c30cc427b59411198461d"
+    ],
+    "trlong_A4.wav": [
+      "vsco",
+      "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav",
+      "0cd9d6d4dedadc6bfb9625045e632f84f6cd7b2a005f72b7efd198e5b0571172"
+    ],
+    "trlong_D4.wav": [
+      "vsco",
+      "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav",
+      "71d77fc5c3c43b9453f17293c6039bf8554dec6581ca15c14c45893f8bc57566"
+    ],
+    "trlong_F4.wav": [
+      "vsco",
+      "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav",
+      "4138d1dc994d485f8b7deecbe7811c2152006d5e8cde8d4c1256c72be7179af3"
+    ],
+    "tb_As2.wav": [
+      "vsco",
+      "Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v3_rr1.wav",
+      "c8749500734290d012793a583429dd7da7c95578176d9acd98825a09549e6b55"
+    ],
+    "tb_D3.wav": [
+      "vsco",
+      "Brass/Tenor Trombone/stac/tenortbn_stac_D3_v3_rr1.wav",
+      "9e6539decc3eff4ccb635161a7337da7a2230b92b96812d31058685266461547"
+    ],
+    "tb_F2.wav": [
+      "vsco",
+      "Brass/Tenor Trombone/stac/tenortbn_stac_F2_v3_rr1.wav",
+      "ecae67d794c2d0f3494e6613ce49c4c53c25eeda5fb95beb75a00237c0471908"
+    ],
+    "tb_F3.wav": [
+      "vsco",
+      "Brass/Tenor Trombone/stac/tenortbn_stac_F3_v3_rr1.wav",
+      "98d9751f85c1a5d9107d47cb608068ec30f42992e6a5177acc0765f65811a93b"
+    ],
+    "tblong_C3.wav": [
+      "vsco",
+      "Brass/Tenor Trombone/sus/tenortbn_sus_C3_v3_1.wav",
+      "ba3760e74edf6c25f96a0deb526bf87eba2bf74be94ba76bf31d0d6592efe687"
+    ],
+    "tblong_F2.wav": [
+      "vsco",
+      "Brass/Tenor Trombone/sus/tenortbn_sus_F2_v3_1.wav",
+      "675abd9954c0bb01bd6049cb7f5dcf908f627c673668ac9393226a09ba0fad2a"
+    ],
+    "tblong_F3.wav": [
+      "vsco",
+      "Brass/Tenor Trombone/sus/tenortbn_sus_F3_v3_1.wav",
+      "6f27199604f9f14254ae2fca7368b08cb17039f7401402fa95b9d9e2b7943420"
+    ],
+    "bass_C1.wav": [
+      "vsco",
+      "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr1.wav",
+      "706d82ca773408bb6cd6f22466d5d017c1d36a9055f3a6b6af864407b26c5a0d"
+    ],
+    "bass_E0.wav": [
+      "vsco",
+      "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr1.wav",
+      "790d1a480a0f38216d30ad6e9152bd26a744d9d651a7e822e1fe58883a9c673f"
+    ],
+    "bass_E1.wav": [
+      "vsco",
+      "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v3_rr1.wav",
+      "7628daebe4a9f8524d46e6d58eee811f437e73c77eb6c21396152af58a062506"
+    ],
+    "bass_G0.wav": [
+      "vsco",
+      "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr1.wav",
+      "9dc3c010e20999e524a7694abf27c12fb55296f2d9946d70917fa82b1d076136"
+    ],
+    "clav_C2.wav": [
+      "vcsl",
+      "Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl3.wav",
+      "4f171206fec4a1e5ba8da274886f20f268775820fe821db7fb85a94c4bc7e79c"
+    ],
+    "clav_C3.wav": [
+      "vcsl",
+      "Electrophones/TX81Z/Clavisynth/Clavisynth_C3_vl3.wav",
+      "57747fa824ce998140fb00f88c1f3badebb6d02f84fd80e505086c323ef47f91"
+    ],
+    "clav_C4.wav": [
+      "vcsl",
+      "Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl3.wav",
+      "6cf8baef69c491a92392d674403169391a1e6c35a91b83ed71cb9c32396f02cf"
+    ],
+    "ep_C2.wav": [
+      "vcsl",
+      "Electrophones/TX81Z/FM Piano/FMPiano_C2_vl3.wav",
+      "e33943cf2bc1507c05fc7666aaaccc9617425b4fd94c3171b7415ddbc4eb4f03"
+    ],
+    "ep_C3.wav": [
+      "vcsl",
+      "Electrophones/TX81Z/FM Piano/FMPiano_C3_vl3.wav",
+      "4e7a7d75bf01af25bcd8b321853e61f159c14432360705b319154d7010ffb1fc"
+    ],
+    "ep_C4.wav": [
+      "vcsl",
+      "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl3.wav",
+      "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+    ],
+    "kick0.flac": [
+      "jazz",
+      "Samples/kickmic/kick/kickmic_kick_snon_vl4_rr2.flac",
+      "662ac9d76024ecc6390b4c98172fb529c65a8a4e617d7b74096eeded84556856"
+    ],
+    "kick1.flac": [
+      "jazz",
+      "Samples/kickmic/kick/kickmic_kick_snon_vl3_rr1.flac",
+      "a317688b4a81cb833c579f0004beb4fef46b3c80c858448fe3413b2f9b9410be"
+    ],
+    "sn0.flac": [
+      "jazz",
+      "Samples/snaremic/snare/snaremic_snare_center_vl30.flac",
+      "1cce17dabeb1654657ef3426686e8445967285689de32aec803eceda2bbb455a"
+    ],
+    "sn1.flac": [
+      "jazz",
+      "Samples/snaremic/snare/snaremic_snare_center_vl20.flac",
+      "5b490c1ab2bdbe8270199d6a21140dee5b359a67f2fcb6da66fd4f4962c6252d"
+    ],
+    "rim0.flac": [
+      "jazz",
+      "Samples/snaremic/snare/snaremic_snare_rimshot_vl11.flac",
+      "e996ebbcf7e375437a01dfdef6dee544b94a5344c1adcd920ab0c1d04ce682e9"
+    ],
+    "snOH0.flac": [
+      "jazz",
+      "Samples/oh/snare/oh_snare_center_vl30.flac",
+      "3792e17c751219caa72c9e5108468a826e742d0917806da1bb2298523afe8357"
+    ],
+    "snOH1.flac": [
+      "jazz",
+      "Samples/oh/snare/oh_snare_center_vl20.flac",
+      "e410828b3fd9a1a9497dc9402df4aa049938b7f527a60aa9e42e23560524a611"
+    ],
+    "hh0.flac": [
+      "jazz",
+      "Samples/oh/hh/oh_hh_closed_vl4_rr2.flac",
+      "32aa1fdbf7be06eb31a1665d5b6390fe3c6209d0abe4230351f07c1af9d4d0c2"
+    ],
+    "hh1.flac": [
+      "jazz",
+      "Samples/oh/hh/oh_hh_closed_vl3_rr1.flac",
+      "328a4d33daf15c72362db234312eba56eda60c1668f5c39a5527d61279793fef"
+    ],
+    "open0.flac": [
+      "jazz",
+      "Samples/oh/hh/oh_hh_half_vl4_rr2.flac",
+      "422d68769631c44241069569da946d7818c5366374ab4578de3829300298d32d"
+    ],
+    "open1.flac": [
+      "jazz",
+      "Samples/oh/hh/oh_hh_half_vl3_rr1.flac",
+      "34de5087e14ef8f9d2acaa907dfa5581c1976c0a7311f89df71b7f7bcc874a7f"
+    ],
+    "crash0.flac": [
+      "jazz",
+      "Samples/oh/crash/oh_crash_crash_vl3_rr3.flac",
+      "1edb996a8c4bd94407a1f1424945b39167223b11d497411c4026b33e69aa191c"
+    ],
+    "th0.flac": [
+      "jazz",
+      "Samples/oh/htom/oh_htom_center_vl14.flac",
+      "767b825f16c4ecef0d6892307fec691fd946edc52b3f9e30293dcb11ceabe755"
+    ],
+    "tl0.flac": [
+      "jazz",
+      "Samples/oh/ltom/oh_ltom_center_vl14.flac",
+      "0fbe3d0b63418a0a3641e1ed21e815931c47ef966eead407d1fcdd1d9ecb9287"
+    ],
+    "tamb.wav": [
+      "vcsl",
+      "Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Hit_v2_rr1_Mid.wav",
+      "885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41"
+    ]
+  }
+}
