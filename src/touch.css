@@ -560,6 +560,17 @@
   .touch [data-phase='shuffle'] #subtitle {
     bottom: calc(max(24px, 7%) + 72px);
   }
+  /* Clear of the buttons on the bill: their two rows (100px) and a 16px gap, from the same edge. */
+  .touch
+    :is(
+      [data-phase='receipt'],
+      [data-phase='over'],
+      [data-phase='resub'],
+      [data-phase='bonus']
+    )
+    #subtitle {
+    bottom: calc(max(20px, 5%) + 116px);
+  }
   .touch #opening {
     bottom: 11%;
   }
