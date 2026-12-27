@@ -2,6 +2,7 @@ import { AnimationMixer, Group, LoopRepeat } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { motionBlend } from './motion/motion-blend.js'
+import { phone, pocket } from './phone.js'
 
 export const DANCERS = Object.freeze([
   'boss',
@@ -25,7 +26,9 @@ async function decode(readBytes, id) {
     : bytes
   if (!(data instanceof ArrayBuffer))
     throw new TypeError('Missing performance: ' + id)
-  const { scene, animations } = await new GLTFLoader().parseAsync(data, '')
+  const loader = new GLTFLoader()
+  if (phone) loader.register(pocket)
+  const { scene, animations } = await loader.parseAsync(data, '')
   const [clip] = animations
   if (!clip || clip.duration <= 0) throw new Error('Empty performance: ' + id)
   const assets = new Set()
@@ -41,7 +44,7 @@ async function decode(readBytes, id) {
       assets.add(material)
       for (const tex of Object.values(material)) {
         if (!tex?.isTexture) continue
-        tex.anisotropy = 16
+        tex.anisotropy = phone ? 4 : 16
         assets.add(tex)
         if (tex.source?.data?.close) assets.add(tex.source.data)
       }
@@ -81,6 +84,7 @@ export async function loadDancer(id, readBytes) {
   let live = true
   return {
     root,
+    owns: (part) => body.getObjectById(part.id) !== undefined,
     duration: source.clip.duration,
     // Use direct phase resets off-camera or a short held-pose blend during a reveal.
     cue(phase = 0, fade = 0.14) {

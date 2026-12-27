@@ -56,6 +56,7 @@ export function understudy(id) {
   update(0)
   return {
     root,
+    owns: (part) => root.getObjectById(part.id) !== undefined,
     update,
     cue(p) {
       t = p * Math.PI * 2

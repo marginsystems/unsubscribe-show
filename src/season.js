@@ -1,22 +1,19 @@
 import { ROUNDS } from './show'
 import { loadDancer } from './cast'
 import { understudy } from './understudy'
+import { phone, bytes, gunzip } from './phone'
 const library = new Map()
-async function unpack(key) {
+// A touch device gets the same acts in lighter costumes.
+export const file = (key) =>
+  'show/' + (__PHONE_CAST__ && key !== 'season' ? 'phone/' : '') + key + '.bin'
+async function fetchPack(key) {
+  if (phone) return bytes(file(key))
   const response = await fetch('./show/' + key + '.bin')
   if (!response.ok) throw new Error('Could not fetch performance ' + key)
-  const packed = new Uint8Array(await response.arrayBuffer())
-  // A server may have already expanded the archive in transit.
-  const data =
-    packed[0] === 31
-      ? new Uint8Array(
-          await new Response(
-            new Blob([packed])
-              .stream()
-              .pipeThrough(new DecompressionStream('gzip')),
-          ).arrayBuffer(),
-        )
-      : packed
+  return new Uint8Array(await response.arrayBuffer())
+}
+async function unpack(key) {
+  const data = await gunzip(await fetchPack(key))
   const offset = data.indexOf(10) + 1,
     info = JSON.parse(new TextDecoder().decode(data.subarray(0, offset)))
   return (id) => {

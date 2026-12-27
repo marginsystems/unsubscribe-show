@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { phone, picture } from './phone.js'
 const PI = Math.PI,
   TAU = 2 * PI
 function mesh(group, geometry, material, height = 0) {
@@ -8,18 +9,25 @@ function mesh(group, geometry, material, height = 0) {
   group.add(obj)
   return obj
 }
+const marble = ['floor', 'floor-normal', 'floor-arm']
+export const lightFiles = marble.map((name) => 'phone/' + name + '.webp')
 export async function floor(scene, view, stage) {
   const loader = new T.TextureLoader()
   const [map, normalMap, arm] = await Promise.all(
-    ['Diffuse', 'nor_gl', 'arm'].map((id) =>
-      loader.loadAsync('./deck/' + id + '.jpg'),
-    ),
+    phone
+      ? marble.map((name) => picture(name, { flip: true }))
+      : ['Diffuse', 'nor_gl', 'arm'].map((id) =>
+          loader.loadAsync('./deck/' + id + '.jpg'),
+        ),
   )
   map.colorSpace = T.SRGBColorSpace
   for (const t of [map, normalMap, arm]) {
     t.wrapS = t.wrapT = T.RepeatWrapping
     t.repeat.set(16 / 1.5, 16 / 1.5)
-    t.anisotropy = Math.min(16, view.renderer.capabilities.getMaxAnisotropy())
+    t.anisotropy = Math.min(
+      phone ? 8 : 16,
+      view.renderer.capabilities.getMaxAnisotropy(),
+    )
   }
   const m = new T.MeshStandardMaterial({
     map,
@@ -82,7 +90,8 @@ export async function floor(scene, view, stage) {
     bake,
     shine,
     update() {
-      resolution.value.set(view.reflection.width, view.reflection.height)
+      // The mirror covers the same view, also when it holds fewer pixels.
+      resolution.value.set(view.target.width, view.target.height)
     },
   }
 }
@@ -103,13 +112,18 @@ function softTexture() {
   return new T.CanvasTexture(c)
 }
 const halo = softTexture()
+const around = phone ? 72 : 128
 function ring(radius, tube, y) {
-  return new T.TorusGeometry(radius, tube, 10, 128)
+  return new T.TorusGeometry(radius, tube, phone ? 6 : 10, around)
     .rotateX(PI / 2)
     .translate(0, y, 0)
 }
 function disc(radius, height, y) {
-  return new T.CylinderGeometry(radius, radius, height, 128).translate(0, y, 0)
+  return new T.CylinderGeometry(radius, radius, height, around).translate(
+    0,
+    y,
+    0,
+  )
 }
 export function podium(scene) {
   const root = new T.Group(),
@@ -148,7 +162,7 @@ export function podium(scene) {
   for (let i = 0; i < 52; i++) {
     const t = (TAU * i) / 52
     balls.push(
-      new T.SphereGeometry(0.013, 8, 6).translate(
+      new T.SphereGeometry(0.013, phone ? 5 : 8, phone ? 4 : 6).translate(
         Math.sin(t) * 0.75,
         0.09,
         Math.cos(t) * 0.75,
@@ -191,7 +205,8 @@ export function podium(scene) {
   root.add(lamp)
   const bounce = new T.PointLight(0xffc163, 1, 1.4, 2)
   bounce.position.set(0, 0.29, -0.5)
-  root.add(bounce)
+  // Every light lengthens every shader. The lamp alone carries a small screen.
+  if (!phone) root.add(bounce)
   stand.position.y = 0.089
   let legs = []
   const p = new T.Vector3(),
@@ -327,8 +342,10 @@ export function theatreDust(scene) {
     }),
   )
   scene.add(obj)
-  return (t) => {
+  function drift(t) {
     obj.position.y = 0.15 * Math.sin(0.37 * t)
     obj.rotation.y = 0.053 * Math.sin(0.42 * t)
   }
+  drift.points = obj
+  return drift
 }

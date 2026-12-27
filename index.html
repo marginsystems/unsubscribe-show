@@ -109,6 +109,10 @@
           ><span id="launch">Warming up the crowd</span>
         </button>
         <div id="startnote">Getting your account ready…</div>
+        <div id="loading" role="progressbar" aria-label="Loading" hidden>
+          <i><u></u></i>
+          <span></span>
+        </div>
       </div>
       <section id="hud">
         <div id="round">
@@ -218,12 +222,15 @@
             and the platforms shuffle.
           </p>
           <p>
-            Pick that dancer when they stop. Tap or press <kbd>1</kbd>
-            <kbd>2</kbd> <kbd>3</kbd> from left to right.
+            Pick that dancer when they stop.
+            <span class="keys"
+              >Tap or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> from left to
+              right.</span
+            >
           </p>
           <p>
-            Hold <kbd>Space</kbd> or the slow-motion bar to slow time. It
-            recharges each round.
+            Hold <span class="keys"><kbd>Space</kbd> or </span>the slow-motion
+            bar to slow time. It recharges each round.
           </p>
           <p>
             Six correct picks cancel your plan. Three wrong picks renew it. All

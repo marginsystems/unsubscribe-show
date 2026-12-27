@@ -1,5 +1,6 @@
 import { forms } from './interval.js'
 import './style.css'
+import './touch.css'
 import {
   ROUNDS,
   offers,
@@ -9,16 +10,20 @@ import {
   judge,
   intermissionAfter,
 } from './show.js'
-import { broadcast } from './broadcast.js'
+import { broadcast, openingFiles } from './broadcast.js'
 import { lines } from './lines.js'
 import { AudioDesk } from './sound.js'
 import { prepare } from './season.js'
+import { phone, pause as wait, opening, opened } from './phone.js'
+import { swap, move } from './swap.js'
 const $ = (id) => document.getElementById(id)
 const on = (name, enabled) => $(name).classList.toggle('active', enabled)
 const icon = (btn, key) =>
-  $(btn)
-    .querySelector('use')
-    .setAttribute('href', '#' + key)
+  swap($(btn).querySelector('svg'), () =>
+    $(btn)
+      .querySelector('use')
+      .setAttribute('href', '#' + key),
+  )
 const money = (cents) => '$' + (cents / 100).toFixed(2)
 const frames = []
 const audio = new AudioDesk()
@@ -47,7 +52,8 @@ let caption = null,
   remaining = 0
 let fast = 1,
   menuReady = false,
-  loaded = false
+  loaded = false,
+  shown = null
 function fail(e) {
   console.error(e)
   $('fault').hidden = false
@@ -106,7 +112,9 @@ function intermission(mode) {
 function cut(next) {
   phase = next
   elapsed = 0
-  $('screen').dataset.phase = next
+  move([$('subtitle'), $('audio'), $('help')], () => {
+    $('screen').dataset.phase = next
+  })
   $('screen').classList.toggle(
     'playing',
     ['rules', 'mark', 'pick', 'shuffle', 'result'].includes(phase),
@@ -130,33 +138,39 @@ function cut(next) {
 function showLabel(i, type, word) {
   const label = labels[i]
   label.disabled = type !== 'pick'
-  label.hidden = false
-  label.dataset.type = type
-  label.firstChild.textContent = word
+  swap(label, () => {
+    label.hidden = false
+    label.dataset.type = type
+    label.firstChild.textContent = word
+  })
   label.setAttribute(
     'aria-label',
     type === 'pick' ? 'Pick dancer ' + word : word,
   )
 }
 function headline(small, big, kind = '') {
-  on('prompt', true)
-  $('act').textContent = small
-  $('order').innerHTML = big
-  $('order').className = kind
+  swap($('prompt'), () => {
+    on('prompt', true)
+    $('act').textContent = small
+    $('order').innerHTML = big
+    $('order').className = kind
+  })
 }
 function updateHud() {
   $('roundNo').textContent =
     (game.hard ? 'OT ' : 'Round ') + Math.min(game.round + 1, 6) + '/6'
-  $('progress').innerHTML = ROUNDS.map(
-    (_, i) =>
-      '<i class="' +
-      (game.round === i ? 'here' : game.round > i ? 'done' : '') +
-      '"></i>',
-  ).join('')
+  while ($('progress').children.length < ROUNDS.length)
+    $('progress').append(document.createElement('i'))
+  ;[...$('progress').children].forEach(
+    (el, i) =>
+      (el.className = game.round === i ? 'here' : game.round > i ? 'done' : ''),
+  )
   ;[...$('account').querySelectorAll('b')].forEach((el, i) =>
     el.classList.toggle('strike', i < game.wrong),
   )
-  $('charges').textContent = game.fees ? '+' + money(game.fees) : ''
+  swap($('charges'), () => {
+    $('charges').textContent = game.fees ? '+' + money(game.fees) : ''
+  })
 }
 function quiet() {
   caption = null
@@ -189,7 +203,9 @@ function subtitles(dt) {
     on('subtitle', true)
   }
   while (beats[beat + 1] && delay >= beats[beat + 1][0])
-    $('words').textContent = beats[++beat][1]
+    swap($('subtitle'), () => {
+      $('words').textContent = beats[++beat][1]
+    })
 }
 function setSound(value) {
   soundWanted = value && !audio.locked
@@ -217,7 +233,10 @@ async function menu() {
   audio.music(0)
   quiet()
   if (!loaded) cut('boot')
-  else cut('change')
+  else {
+    cut('change')
+    if (phone && (await curtain(session))) return
+  }
   await board.showtime()
   if (session !== token) return
   menuReady = true
@@ -236,28 +255,33 @@ function start(hard = false) {
   started = true
   spokenSlow = false
   setSound(soundWanted)
-  audio.preload([
-    'intro',
-    'rules',
-    'r1',
-    'yes1',
-    'slow',
-    'win',
-    'lose',
-    'twist',
-    'doom',
-    'survey',
-    'rotate',
-    'free',
-    'death',
-    'script',
-    'review',
-    'cross',
-    'ink',
-    'resub',
-    'bonus',
-    ...offers.map((_, i) => 'miss' + (i + 1)),
-  ])
+  // A phone unpacks each line shortly before it is spoken.
+  audio.preload(
+    phone
+      ? ['intro', 'rules']
+      : [
+          'intro',
+          'rules',
+          'r1',
+          'yes1',
+          'slow',
+          'win',
+          'lose',
+          'twist',
+          'doom',
+          'survey',
+          'rotate',
+          'free',
+          'death',
+          'script',
+          'review',
+          'cross',
+          'ink',
+          'resub',
+          'bonus',
+          ...offers.map((_, i) => 'miss' + (i + 1)),
+        ],
+  )
   $('start').blur()
   if (replay) {
     transition(false)
@@ -268,11 +292,23 @@ function start(hard = false) {
   audio.fx('applause', 0.43)
   audio.music(0.43)
 }
+// On a touch screen the curtain closes over the old picture before anything
+// behind it changes. Answers whether another change has begun meanwhile.
+async function curtain(session) {
+  await wait(260)
+  if (session !== token) return true
+  // Steadily under 28 pictures a second means too many pixels for this device.
+  const pace = [...frames].sort((a, b) => a - b)[frames.length >> 1]
+  if (!audio.locked && frames.length > 150 && pace > 36) board.lighter()
+  frames.length = 0
+  return false
+}
 async function transition(rules = false) {
   const seq = ++token
   quiet()
 
   cut('change')
+  if (phone && (await curtain(seq))) return
   lastStep = -1
   selected = -1
   charge = 1
@@ -292,6 +328,11 @@ async function transition(rules = false) {
     await board.dancers(role)
     if (seq !== token) return
     audio.preload(['r' + n, 'yes' + n])
+    if (phone)
+      audio.preload([
+        'slow',
+        ...path.cards.filter((c) => c >= 0).map((c) => 'miss' + (c + 1)),
+      ])
     if (game.round < 5) prepare('act' + (n + 1)).catch(() => {})
     if (rules) {
       cut('rules')
@@ -499,9 +540,14 @@ function maintain(dt) {
       break
     case 'resub':
       if (before < 0.78 && elapsed >= 0.78) {
-        $('stamp').classList.remove('paid')
-        $('stamp').textContent = 'Resubscribed'
-        $('receipt').children[2].lastChild.textContent = 'Right now'
+        swap($('stamp'), () => {
+          $('stamp').classList.remove('paid')
+          $('stamp').textContent = 'Resubscribed'
+        })
+        const due = $('receipt').children[2].lastChild
+        swap(due, () => {
+          due.textContent = 'Right now'
+        })
         audio.bell(false)
       }
       if (remaining <= 0) {
@@ -540,25 +586,24 @@ function frame(ms) {
         Math.min(phase === 'shuffle' ? 0.057 : 0.25, raw) * fast,
       )
       maintain(dt)
-      const layout = board.compose(
-        {
-          phase,
-          elapsed,
-          path,
-          decision,
-          selected,
-          hover,
-          slow,
-          sample: phase === 'shuffle' ? sample(path, t) : null,
-        },
-        Math.min(dt, 0.1),
-      )
-      if (
-        phase === 'mark' ||
-        phase === 'pick' ||
-        phase === 'rules' ||
-        phase === 'result'
-      ) {
+      let picture = {
+        phase,
+        elapsed,
+        path,
+        decision,
+        selected,
+        hover,
+        slow,
+        sample: phase === 'shuffle' ? sample(path, t) : null,
+      }
+      // While a phone's curtain closes, the old scene plays on behind it. Once
+      // it is shut nothing is drawn, and the time goes to loading.
+      if (!phone || phase !== 'change') shown = picture
+      else if (elapsed < 0.3 && shown)
+        picture = { ...shown, elapsed: shown.elapsed + elapsed }
+      else picture = null
+      const layout = picture && board.compose(picture, Math.min(dt, 0.1))
+      if (layout && ['mark', 'pick', 'rules', 'result'].includes(phase)) {
         layout.forEach(({ left, top, bottom, width }, i) => {
           const b = labels[i]
           if (b.hidden) return
@@ -575,7 +620,7 @@ function frame(ms) {
             '%'
         })
       }
-      if (raw > 0) {
+      if (raw > 0 && picture) {
         frames.push(raw * 1000)
         if (frames.length > 300) frames.shift()
       }
@@ -620,8 +665,13 @@ $('home').onclick = () => {
 $('rotateBack').onclick = () => {
   if (phase !== 'over' || paused) return
   cut('resub')
-  $('rotateBack').hidden = true
-  $('postgame').classList.remove('unlocked')
+  const lock = () => {
+    $('rotateBack').hidden = true
+    $('postgame').classList.remove('unlocked')
+  }
+  // On a phone the buttons are still fading out.
+  if (phone) setTimeout(lock, 260)
+  else lock()
   document.querySelector('.paper').classList.remove('turn')
   audio.flip()
   speak('resub', 0.28)
@@ -636,7 +686,10 @@ $('slow').onlostpointercapture = () => {
   held = false
 }
 window.addEventListener('pointerup', () => (held = false))
-window.addEventListener('blur', () => (held = false))
+// The arcade's frame loses the focus while a finger is still down on a phone.
+window.addEventListener('blur', () => {
+  if (!phone) held = false
+})
 document.addEventListener('visibilitychange', () => {
   if (
     document.hidden &&
@@ -672,7 +725,37 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('keyup', (e) => {
   if (e.code === 'Space') held = false
 })
+// The bar shows what is really done: bytes, then shaders and first pictures.
+function loading() {
+  const bar = $('loading'),
+    fill = bar.querySelector('u'),
+    words = bar.querySelector('span')
+  let moved = performance.now(),
+    percent = 0
+  const say = () => {
+    const waiting = performance.now() - moved > 6000
+    words.textContent =
+      (waiting ? 'Still on hold… ' : 'Loading the show ') + percent + '%'
+  }
+  bar.hidden = false
+  say()
+  opening(openingFiles, (done) => {
+    fill.style.transform = 'scaleX(' + done + ')'
+    if (Math.round(done * 100) !== percent) moved = performance.now()
+    percent = Math.round(done * 100)
+    bar.setAttribute('aria-valuenow', percent)
+    say()
+  })
+  const watch = setInterval(() => {
+    if (loaded) clearInterval(watch)
+    else say()
+  }, 1000)
+  $('stage').addEventListener('webglcontextlost', () =>
+    fail(new Error('The picture was lost.')),
+  )
+}
 async function boot() {
+  if (phone) loading()
   await Promise.all([
     document.fonts.load('800 24px Barlow'),
     document.fonts.load('400 48px Anton'),
@@ -681,13 +764,20 @@ async function boot() {
   setSound(soundWanted)
   const [view] = await Promise.all([
     broadcast($('stage'), (s) => ($('launch').textContent = s)),
-    prepare('season'),
+    ...(phone ? ['act6', 'act1', 'act3'] : ['season']).map(prepare),
   ])
   board = view
   window.addEventListener('resize', board.size)
   board.size()
   $('launch').textContent = 'Calling the dancers'
   await menu()
+  if (phone) {
+    opened()
+    // The voices and the second act arrive while the title is on.
+    prepare('season')
+      .then(() => prepare('act2'))
+      .catch(() => {})
+  }
   if (import.meta.env.DEV && audio.locked) {
     window.testShow = {
       board,

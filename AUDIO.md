@@ -21,7 +21,7 @@ The four audience reactions use [CC0 1.0](https://creativecommons.org/publicdoma
 
 ## The band
 
-*Nothing Due Today* is an original eight-bar disco-funk theme for this game. The stereo music runs at 118 BPM, with an uncompressed 44.1 kHz loop and four separately arranged cues for the shuffle, a correct answer and the two endings. The [score and rendering instructions](tools/music/README.md) include sample-level provenance and checksums. No outside music service is contacted during play.
+*Nothing Due Today* is an original eight-bar disco-funk theme for this game. The stereo music runs at 118 BPM, with an uncompressed 44.1 kHz loop and four separately arranged cues for the shuffle, a correct answer and the two endings. The [score and rendering instructions](tools/music/README.md) include sample-level provenance and checksums. No outside music service is contacted during play. Touch devices play the same loop as `public/phone/loop.mp3`, a 128 kbit/s copy made by [tools/phone](tools/phone/README.md).
 
 | Instrument | Recording source | License |
 | --- | --- | --- |

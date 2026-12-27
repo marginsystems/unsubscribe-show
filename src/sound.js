@@ -1,15 +1,20 @@
 import { voice } from './season'
+import { phone } from './phone'
 const files = {
   applause: 'fx/applause.mp3',
   boo: 'fx/boo.mp3',
   gasp: 'fx/gasp.mp3',
   cheer: 'fx/cheer.mp3',
-  loop: 'music/loop.wav',
+  loop: phone ? 'phone/loop.mp3' : 'music/loop.wav',
   winStinger: 'music/win.mp3',
   loseStinger: 'music/lose.mp3',
   hit: 'music/hit.mp3',
   fill: 'music/fill.mp3',
 }
+// The phone's MP3 carries a quarter second of the loop on either side. Eight
+// bars at 118 BPM from there repeat without a gap, whatever a decoder adds.
+const LEAD = 0.25,
+  BARS = (8 * 4 * 60) / 118
 const db = (x) => Math.max(0.0001, x)
 export class AudioDesk {
   constructor() {
@@ -95,8 +100,13 @@ export class AudioDesk {
     gain.gain.value = volume
     source.buffer = buffer
     source.loop = loop
+    if (loop && phone) {
+      source.loopStart = LEAD
+      source.loopEnd = LEAD + BARS
+    }
     source.connect(gain).connect(loop ? this.musicGain : this.master)
-    source.start()
+    if (loop && phone) source.start(0, LEAD)
+    else source.start()
     return source
   }
   async fx(id, vol = 0.5) {
@@ -121,6 +131,8 @@ export class AudioDesk {
         this.mix()
       }
     }
+    // A spoken line is unpacked again if it returns, instead of staying around.
+    if (phone) this.buffers.delete(id)
   }
   hush() {
     this.line++

@@ -2,6 +2,7 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 import { createProbes, lightActors } from './kit/probes.js'
+import { phone, bytes, json, gunzip, picture } from './phone.js'
 
 const asset = (name) => './stage/' + name
 
@@ -112,26 +113,80 @@ function drape(material, atlas, scale, [map, normalMap, arm], anisotropy) {
   }
 }
 
-export async function loadStage(scene, renderer) {
+function fullSet() {
   const tex = new T.TextureLoader()
-  const [grid, bytes, studio, lights, map, cloth, hdr, ...surface] =
-    await Promise.all([
-      read('grid.json'),
-      read('probes.bin', 'arrayBuffer'),
-      new GLTFLoader().loadAsync(asset('studio.glb')),
-      read('bulbs.json'),
-      tex.loadAsync(asset('light.png')),
-      tex.loadAsync(asset('velour.png')),
-      new HDRLoader().loadAsync(asset('studio.hdr')),
-      ...['Diffuse', 'nor_gl', 'arm'].map((n) =>
-        tex.loadAsync(asset('velvet/' + n + '.jpg')),
-      ),
-    ])
-  const probes = createProbes(bytes, grid)
-  const anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy())
+  return Promise.all([
+    read('grid.json'),
+    read('probes.bin', 'arrayBuffer'),
+    new GLTFLoader().loadAsync(asset('studio.glb')),
+    read('bulbs.json'),
+    tex.loadAsync(asset('light.png')),
+    tex.loadAsync(asset('velour.png')),
+    new HDRLoader().loadAsync(asset('studio.hdr')),
+    ...['Diffuse', 'nor_gl', 'arm'].map((n) =>
+      tex.loadAsync(asset('velvet/' + n + '.jpg')),
+    ),
+  ])
+}
+
+// The same set in the small files of tools/phone. The two baked sheets carry
+// the sRGB curve there, which the graphics card undoes when it reads them.
+export const lightFiles = [
+  'stage/grid.json',
+  'stage/probes.bin',
+  'stage/bulbs.json',
+  'phone/studio.bin',
+  'phone/room.bin',
+  ...['light', 'velour', 'velvet', 'velvet-normal', 'velvet-arm'].map(
+    (name) => 'phone/' + name + '.webp',
+  ),
+]
+function lightSet(renderer) {
+  const archive = async (name) => {
+    const data = await gunzip(await bytes('phone/' + name + '.bin'))
+    return data.buffer
+  }
+  return Promise.all([
+    json('stage/grid.json'),
+    bytes('stage/probes.bin'),
+    archive('studio').then((data) => new GLTFLoader().parseAsync(data, '')),
+    json('stage/bulbs.json'),
+    picture('light', { srgb: true, flip: true }),
+    picture('velour', { srgb: true }),
+    archive('room').then((data) => room(renderer, data)),
+    picture('velvet'),
+    picture('velvet-normal'),
+    picture('velvet-arm'),
+  ])
+}
+
+// Blur the room for reflections once, then let go of everything but the result.
+function room(renderer, data) {
+  const { data: texels, width, height, type } = new HDRLoader().parse(data)
+  const sheet = new T.DataTexture(texels, width, height, T.RGBAFormat, type)
+  sheet.colorSpace = T.LinearSRGBColorSpace
+  sheet.minFilter = sheet.magFilter = T.LinearFilter
+  sheet.flipY = true
+  sheet.mapping = T.EquirectangularReflectionMapping
+  sheet.needsUpdate = true
+  const blur = new T.PMREMGenerator(renderer),
+    { texture } = blur.fromEquirectangular(sheet)
+  sheet.dispose()
+  blur.dispose()
+  return texture
+}
+
+export async function loadStage(scene, renderer) {
+  const [grid, field, studio, lights, map, cloth, hdr, ...surface] =
+    await (phone ? lightSet(renderer) : fullSet())
+  const probes = createProbes(field, grid)
+  const anisotropy = Math.min(
+    phone ? 4 : 16,
+    renderer.capabilities.getMaxAnisotropy(),
+  )
   map.anisotropy = anisotropy
   const velourScale = { value: grid.velourRange * 0.74 }
-  hdr.mapping = T.EquirectangularReflectionMapping
+  if (!phone) hdr.mapping = T.EquirectangularReflectionMapping
   scene.environment = hdr
   // Blender's equirectangular centre looks down Three's -Z in the master.
   scene.environmentRotation.y = Math.PI * 0.5
@@ -153,7 +208,7 @@ export async function loadStage(scene, renderer) {
   key.position.set(-3.22, 5.21, 4.08)
   key.target.position.set(0, 0.76, 0)
   key.castShadow = true
-  key.shadow.mapSize.set(4096, 4096)
+  key.shadow.mapSize.setScalar(phone ? 1024 : 4096)
   key.shadow.normalBias = 0.0036
   key.shadow.bias = -0.00008
   key.shadow.radius = 3.2
